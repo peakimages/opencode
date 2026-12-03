@@ -4,8 +4,9 @@ set -euo pipefail
 OPTION="$*"
 REPOSITORY=anomalyco/opencode
 BUN_IMAGE=oven/bun
-BODY_FILE="${BODY_FILE:-/dev/null}"
+PULL_REQUEST_FILE="${PULL_REQUEST_FILE:-/dev/null}"
 VERSION_FILE=release.json
+CHANGE_DIRECTORY=.changes
 WORK_DIR="$(mktemp -d)"
 
 BOLD=$'\033[1m' BLUE=$'\033[34m' GREEN=$'\033[32m' RED=$'\033[31m' RESET=$'\033[0m'
@@ -27,9 +28,13 @@ main() {
 	read_bun_image
 	write_upstream_json
 	update_dockerfile
+	check_dependencies
+	check_unreleased
 	link_release_notes
 	write_notes
+	update_version
 	update_changelog
+	write_pull_request
 }
 
 read_newest_release() {
@@ -42,15 +47,18 @@ read_newest_release() {
 
 compare_with_pinned() {
 	pinned="$(jq -r '.opencode.latest.version' src/upstream.json)"
+	bump="none" update=""
 	if [ "$version" = "$pinned" ]; then
 		ok "OpenCode $BOLD$pinned$RESET is pinned and the newest release on GitHub"
-		exit 0
+		return
 	fi
 	info "GitHub lists OpenCode $BOLD$version$RESET, $pinned is pinned"
+	update="OpenCode $version"
 }
 
 read_bun_image() {
 	local required digest
+	[ "$version" != "$pinned" ] || return 0
 	required="$(fetch "$version" package.json | jq -r '.packageManager // empty')"
 	[[ "$required" =~ ^bun@[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "package.json of OpenCode $version names '$required' as packageManager, expected bun@ and a version"
 	bun="${required#bun@}"
@@ -66,6 +74,7 @@ read_bun_image() {
 }
 
 write_upstream_json() {
+	[ "$version" != "$pinned" ] || return 0
 	jq --tab --arg version "$version" --arg repository "https://github.com/$REPOSITORY" --arg commit "$commit" --arg bun "$bun" \
 		'.opencode.latest = {$version, $repository, $commit, $bun}' src/upstream.json > "$WORK_DIR/upstream.json"
 	cp "$WORK_DIR/upstream.json" src/upstream.json
@@ -73,14 +82,43 @@ write_upstream_json() {
 }
 
 update_dockerfile() {
+	[ "$version" != "$pinned" ] || return 0
 	sed -E -e "s|^ARG OPENCODE_VERSION=.*|ARG OPENCODE_VERSION=$version|" -e "s|^ARG BUN_IMAGE=.*|ARG BUN_IMAGE=$bun_image|" \
 		-e "s|^# https://hub.docker.com/r/$BUN_IMAGE/tags.*|# https://hub.docker.com/r/$BUN_IMAGE/tags?name=$bun-alpine|" src/Dockerfile > "$WORK_DIR/Dockerfile"
 	cp "$WORK_DIR/Dockerfile" src/Dockerfile
 	ok "src/Dockerfile sets OPENCODE_VERSION $BOLD$version$RESET and the image of Bun $bun"
 }
 
+check_dependencies() {
+	UPDATES_FILE="$WORK_DIR/updates.tsv" scripts/check-dependencies.sh
+	[ -s "$WORK_DIR/updates.tsv" ] || [ "$version" != "$pinned" ] || exit 0
+	[ -s "$WORK_DIR/updates.tsv" ] || return 0
+	dependencies="$(awk -F '\t' '!seen[$2]++ { names[++count] = $2 }
+		END { if (count > 3) print count " dependencies"; else for (i = 1; i <= count; i++) printf "%s%s", names[i], (i == count ? "\n" : (i == count - 1 ? " and " : ", ")) }' "$WORK_DIR/updates.tsv")"
+	bump="patch"
+	! grep -q '^minor' "$WORK_DIR/updates.tsv" || bump="minor"
+	update="${update:+$update with }$dependencies"
+}
+
+check_unreleased() {
+	local current count
+	current="$(git branch --show-current)"
+	image_version="$(jq -r .stable.image "$VERSION_FILE")"
+	new_image_version=
+	if [[ "$current" =~ ^(next|release/v[0-9]+\.[0-9]+)$ ]]; then
+		info "$current publishes prereleases only, the next one ships $update"
+	elif [ "$image_version" = 0.0.0 ]; then
+		info "$VERSION_FILE sets 0.0.0, the first release ships $update"
+	else
+		count="$(git ls-files "$CHANGE_DIRECTORY" | grep -c '\.md$' || true)"
+		[ "$count" = 0 ] || die "$count change file(s) in $CHANGE_DIRECTORY/ would ship with $update, release them first with scripts/release.sh"
+		new_image_version="$(next_version "$image_version" "$bump")"
+	fi
+}
+
 link_release_notes() {
 	local skipped release
+	[ "$version" != "$pinned" ] || return 0
 	skipped="$(printf '%s\n' "$releases" "$pinned" "$version" | sort -Vu | awk -v from="$pinned" -v to="$version" '$0 == to { done = 1 } on && !done; $0 == from { on = 1 }')"
 	if [ -z "$skipped" ]; then
 		notes="its [release notes]($(notes_url "$version"))"
@@ -94,18 +132,25 @@ link_release_notes() {
 }
 
 write_notes() {
-	printf -- '### Changed\n\n- OpenCode from v%s to v%s, see %s\n' "$pinned" "$version" "$notes" > "$WORK_DIR/notes.md"
-	printf -- '## Changes\n\n- Bump OpenCode version from v%s to v%s, see %s\n' "$pinned" "$version" "$notes" > "$BODY_FILE"
+	{
+		printf '### Changed\n\n'
+		[ "$version" = "$pinned" ] || printf -- '- OpenCode from v%s to v%s, see %s\n' "$pinned" "$version" "$notes"
+		cut -f 3 "$WORK_DIR/updates.tsv" | sed 's/^/- /'
+	} > "$WORK_DIR/notes.md"
+}
+
+update_version() {
+	[ -n "$new_image_version" ] || return 0
+	[ "$new_image_version" != "$image_version" ] || return 0
+	jq --tab --arg version "$new_image_version" '.stable.image = $version' "$VERSION_FILE" > "$WORK_DIR/release.json"
+	cp "$WORK_DIR/release.json" "$VERSION_FILE"
+	ok "$VERSION_FILE sets the stable version $image_version → $BOLD$new_image_version$RESET"
 }
 
 update_changelog() {
-	local branch tag
-	branch="$(git branch --show-current)"
-	if [[ "$branch" =~ ^(next|release/v[0-9]+\.[0-9]+)$ ]]; then
-		info "$branch publishes prereleases only, the next one ships OpenCode $version"
-		return
-	fi
-	tag="v$version-v$(jq -r .stable.image "$VERSION_FILE")"
+	local tag
+	[ -n "$new_image_version" ] || return 0
+	tag="v$version-v$new_image_version"
 	awk -v heading="## [$tag] - $(date +%Y-%m-%d)" -v notes="$WORK_DIR/notes.md" '
 		/^## \[v/ && !added {
 			print heading "\n"
@@ -116,7 +161,29 @@ update_changelog() {
 		1
 	' CHANGELOG.md > "$WORK_DIR/CHANGELOG.md"
 	cp "$WORK_DIR/CHANGELOG.md" CHANGELOG.md
-	ok "CHANGELOG.md lists OpenCode $version under $BOLD## [$tag]$RESET"
+	ok "CHANGELOG.md lists $update under $BOLD## [$tag]$RESET"
+}
+
+write_pull_request() {
+	{
+		if [ "$version" != "$pinned" ]; then
+			printf 'feat(release): bump OpenCode version to v%s\nfeat/opencode-v%s\n' "$version" "$version"
+		else
+			printf 'build(image): bump %s\nbuild/image-dependencies-%s\n' "$dependencies" "$(sha256sum src/Dockerfile | cut -c 1-8)"
+		fi
+		cat "$WORK_DIR/notes.md"
+		[ -z "$new_image_version" ] || printf '\nThe merge publishes v%s-v%s.\n' "$version" "$new_image_version"
+	} > "$PULL_REQUEST_FILE"
+}
+
+next_version() {
+	local major minor patch
+	IFS=. read -r major minor patch <<< "$1"
+	case "$2" in
+		none) echo "$1" ;;
+		patch) echo "$major.$minor.$((patch + 1))" ;;
+		minor) echo "$major.$((minor + 1)).0" ;;
+	esac
 }
 
 notes_url() { echo "https://github.com/$REPOSITORY/releases/tag/v$1"; }

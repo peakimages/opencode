@@ -79,7 +79,7 @@ Missing description and license on ghcr.io
 - A prerelease writes the files under `## [Unreleased]`, keeps them and adds its version to the files that have none
 - A stable release writes the files under `## [v2.3.0-v1.4.0] - <date>` and removes them
 - `scripts/undo-release.sh` brings the files back as they were
-- A new OpenCode version needs no file, its pull request adds its section
+- A new OpenCode version or a newer dependency needs no file, its pull request adds its section
 
 ## Backport a fix
 
@@ -111,7 +111,7 @@ Missing description and license on ghcr.io
 
 ## Patch a dependency
 
-An npm package of OpenCode with a known vulnerability is raised in `src/patches/dependencies.patch`, see [PATCHES.md](PATCHES.md). The build fails while the patch raises a package that the pinned OpenCode requires itself, so a pull request that bumps OpenCode shows when to run `scripts/patch-dependencies.sh` on its branch.
+An npm package of OpenCode with a known vulnerability is raised in `src/patches/dependencies.patch`, see [PATCHES.md](PATCHES.md). The pull request that bumps OpenCode writes the patch again for the new release and drops every package the release requires itself, and the build fails while the patch raises one.
 
 ## Release a major version
 
