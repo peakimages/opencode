@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Set by scripts/check-upstream.sh
-ARG OPENCODE_VERSION=2.4.3
+ARG OPENCODE_VERSION=2.4.4
 # https://hub.docker.com/r/oven/bun/tags?name=1.4.4-alpine
 ARG BUN_IMAGE=oven/bun:1.4.4-alpine@sha256:4cf82f5686b196504fe119db3fcd9185b191f82ece82c40680e597228ec6070a
 
@@ -14,7 +14,7 @@ ARG MUSL_VERSION=1.2.6-r3
 # https://pkgs.alpinelinux.org/package/v3.24/main/x86_64/libstdc++
 ARG GCC_VERSION=15.2.0-r5
 # https://pkgs.alpinelinux.org/package/v3.24/main/x86_64/busybox
-ARG BUSYBOX_VERSION=1.37.0-r31
+ARG BUSYBOX_VERSION=1.37.0-r32
 # https://pkgs.alpinelinux.org/package/v3.24/main/x86_64/bash
 ARG BASH_PACKAGE_VERSION=5.3.9-r1
 # https://pkgs.alpinelinux.org/package/v3.24/main/x86_64/git
@@ -55,10 +55,10 @@ ARG MAKE_VERSION=4.4.1-r4
 ARG GITHUB_CLI_VERSION=2.106.0
 ARG GITHUB_CLI_AMD64_SHA256=a476449fa9625413c54a3734eded62e9e480e49f421ff08e7f3b3879c059a033
 ARG GITHUB_CLI_ARM64_SHA256=5e8a0c51e1a8345f36bd0b8bb88604b6a5388df16f3ab3e3b9b6d794fa223a67
-# https://github.com/jdx/mise/releases/tag/v2026.11.14
-ARG MISE_VERSION=2026.11.14
-ARG MISE_AMD64_SHA256=3b2dbc7011bfd96c4b1160db2bca9f0937f226cc61ae5beddfd1fec536e81b2a
-ARG MISE_ARM64_SHA256=7a5252b6a4f30baa96486234e9f217c9f9aaef2343f32b744cd1a54fb4248268
+# https://github.com/jdx/mise/releases/tag/v2026.12.2
+ARG MISE_VERSION=2026.12.2
+ARG MISE_AMD64_SHA256=7eda4e5dbf03d08c435a2dc1bc95c70a2f1e03575584bf3e6faa92afcfdf0fd4
+ARG MISE_ARM64_SHA256=d39df3a7e7f1afca7200fb930144022e44ba6b5b2cbe29eda18e240877ce4c3f
 
 # Set by the build workflow
 ARG IMAGE_VERSION
