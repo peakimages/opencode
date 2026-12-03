@@ -4,7 +4,6 @@ set -euo pipefail
 OPTION="$*"
 REPOSITORY=anomalyco/opencode
 BUN_IMAGE=oven/bun
-PULL_REQUEST_FILE="${PULL_REQUEST_FILE:-/dev/null}"
 VERSION_FILE=release.json
 CHANGE_DIRECTORY=.changes
 WORK_DIR="$(mktemp -d)"
@@ -22,7 +21,7 @@ cd "$(dirname "$0")/.."
 trap 'rm -rf "$WORK_DIR"' EXIT
 
 main() {
-	[ -z "$OPTION" ] || die "'$OPTION' is not an option, expected none"
+	[[ "$OPTION" =~ ^(--pull-request)?$ ]] || die "'$OPTION' is not an option, expected --pull-request or none"
 	read_newest_release
 	compare_with_pinned
 	read_bun_image
@@ -34,7 +33,7 @@ main() {
 	write_notes
 	update_version
 	update_changelog
-	write_pull_request
+	open_pull_request
 }
 
 read_newest_release() {
@@ -164,16 +163,37 @@ update_changelog() {
 	ok "CHANGELOG.md lists $update under $BOLD## [$tag]$RESET"
 }
 
-write_pull_request() {
+open_pull_request() {
+	local title branch base new_pr open_pr
+	if [ "$version" != "$pinned" ]; then
+		title="feat(release): bump OpenCode version to v$version" branch="feat/opencode-v$version"
+	else
+		title="build(image): bump $dependencies" branch="build/image-dependencies-$(sha256sum src/Dockerfile | cut -c 1-8)"
+	fi
 	{
-		if [ "$version" != "$pinned" ]; then
-			printf 'feat(release): bump OpenCode version to v%s\nfeat/opencode-v%s\n' "$version" "$version"
-		else
-			printf 'build(image): bump %s\nbuild/image-dependencies-%s\n' "$dependencies" "$(sha256sum src/Dockerfile | cut -c 1-8)"
-		fi
 		cat "$WORK_DIR/notes.md"
 		[ -z "$new_image_version" ] || printf '\nThe merge publishes v%s-v%s.\n' "$version" "$new_image_version"
-	} > "$PULL_REQUEST_FILE"
+	} > "$WORK_DIR/body.md"
+	base="$(git branch --show-current)"
+	[ "$base" = main ] || branch="$branch-${base//\//-}"
+	if [ "$OPTION" != --pull-request ]; then
+		info "--pull-request opens $title from $branch"
+		return
+	fi
+	if git ls-remote --exit-code origin "refs/heads/$branch" > /dev/null; then
+		info "$branch exists on origin already, its pull request is open or the branch was kept"
+		return
+	fi
+	printf '\n> [!IMPORTANT]\n> Squash merge this PR to keep the commit history clean.\n' >> "$WORK_DIR/body.md"
+	gh auth setup-git
+	git switch --quiet --create "$branch"
+	git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit --all --quiet --message "$title"
+	git push --quiet --set-upstream origin "$branch"
+	new_pr="$(gh pr create --base "$base" --head "$branch" --title "$title" --label bot/upstream --body-file "$WORK_DIR/body.md")"
+	for open_pr in $(gh pr list --label bot/upstream --base "$base" --json url --jq '.[].url'); do
+		[ "$open_pr" = "$new_pr" ] || gh pr close "$open_pr" --delete-branch --comment "Superseded by $new_pr"
+	done
+	ok "$BOLD$new_pr$RESET opens $title"
 }
 
 next_version() {
