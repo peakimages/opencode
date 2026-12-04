@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v2.4.4-v0.2.0] - 2026-12-04
+
+### Changed
+
+- Alpine from the 3.24 line to the 3.25 line with its packages, see its [release notes](https://alpinelinux.org/posts/alpine-3.25.0-released/)
+- Build stage from the official alpine image to the builder variant of [peakimages/alpine](https://github.com/peakimages/alpine)
+- gh from 2.106.0 to 2.106.1, see its [release notes](https://github.com/cli/cli/releases/tag/v2.106.1)
+- mise from 2026.12.2 to 2026.12.3, see its [release notes](https://github.com/jdx/mise/releases/tag/v2026.12.3)
+
+### Fixed
+
+- Rebuilds giving another image once Alpine updated binutils or another package of the build stage, every package the build stage installs is now pinned
+- Rebuilds of an older commit giving a different image digest per platform once BuildKit or the Dockerfile frontend released a new version, every commit now pins the exact versions of buildx, BuildKit, the Dockerfile frontend and the SBOM generator it builds with
+
 ## [v2.4.4-v0.1.2] - 2026-12-03
 
 ### Changed
