@@ -60,6 +60,8 @@ ARG GITHUB_CLI_ARM64_SHA256=b661012cb007e5bb27ddc95946c1a4280d266f93af0c99cae762
 ARG MISE_VERSION=2026.12.3
 ARG MISE_AMD64_SHA256=d5fb8e67b90dcb2554a949e211fd1d875e191d33f8cd3b772e07c18dbd01b9b1
 ARG MISE_ARM64_SHA256=590b46a1cf5df193861be875e047cdc280a9381ee10a2cee5daf67b7c94bebb8
+# https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/binutils
+ARG BINUTILS_VERSION=2.45.1-r1
 
 # Set by the build workflow
 ARG IMAGE_VERSION
@@ -72,7 +74,7 @@ FROM ${BUN_IMAGE} AS compile
 ARG OPENCODE_VERSION
 ARG TARGETARCH
 
-# binutils, git and jq are only used during the build stage, so they are not pinned to a specific version
+# binutils, git and jq come from the Alpine branch of the bun image, which the pins below do not follow, so they are not pinned
 # hadolint ignore=DL3018
 RUN apk add --no-cache binutils git jq
 
@@ -132,10 +134,9 @@ ARG MISE_VERSION
 ARG MISE_AMD64_SHA256
 ARG MISE_ARM64_SHA256
 ARG TARGETARCH
+ARG BINUTILS_VERSION
 
-# binutils and jq are only used during the build stage, so they are not pinned to a specific version
-# hadolint ignore=DL3018
-RUN apk add --no-cache binutils jq libgcc=${GCC_VERSION} libstdc++=${GCC_VERSION}
+RUN apk add --no-cache binutils=${BINUTILS_VERSION} jq=${JQ_VERSION} libgcc=${GCC_VERSION} libstdc++=${GCC_VERSION}
 
 WORKDIR /src
 COPY --from=compile /src/opencode /src/opencode.json /src/
