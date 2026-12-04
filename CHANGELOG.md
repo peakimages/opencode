@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v2.4.4-v0.2.0] - 2026-12-04
+
+### Changed
+
+- alpine image from 3.24.4 to 3.25.0, see its [tags](https://hub.docker.com/_/alpine/tags?name=3.25.0)
+- Alpine branch of the packages from v3.24 to v3.25, the branch of the base image
+- musl from 1.2.6-r3 to 1.2.6-r7, see its [package](https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/musl)
+- libstdc++ from 15.2.0-r5 to 15.2.0-r9, see its [package](https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/libstdc++)
+- busybox from 1.37.0-r32 to 1.38.0-r9, see its [package](https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/busybox)
+- bash from 5.3.9-r1 to 5.3.9-r2, see its [package](https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/bash)
+- git from 2.54.1-r0 to 2.56.1-r0, see its [package](https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/git)
+- ripgrep from 15.1.0-r0 to 16.0.0-r0, see its [package](https://pkgs.alpinelinux.org/package/v3.25/community/x86_64/ripgrep)
+- coreutils from 9.11-r0 to 9.11-r3, see its [package](https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/coreutils)
+- findutils from 4.10.0-r1 to 4.11.0-r2, see its [package](https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/findutils)
+- sed from 4.9-r2 to 4.10-r0, see its [package](https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/sed)
+- openssh-client-default from 10.3_p1-r2 to 10.6_p2-r0, see its [package](https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/openssh-client-default)
+- gh from 2.106.0 to 2.106.1, see its [release notes](https://github.com/cli/cli/releases/tag/v2.106.1)
+
 ## [v2.4.4-v0.1.2] - 2026-12-03
 
 ### Changed
