@@ -7,8 +7,8 @@ ARG OPENCODE_VERSION=2.4.4
 ARG BUN_IMAGE=oven/bun:1.4.4-alpine@sha256:4cf82f5686b196504fe119db3fcd9185b191f82ece82c40680e597228ec6070a
 
 # Dependencies
-# https://hub.docker.com/_/alpine/tags?name=3.24.4
-ARG BASE_IMAGE=alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+# https://hub.docker.com/r/peakimages/alpine/tags?name=3.24.4-builder-v0.1.0
+ARG BASE_IMAGE=peakimages/alpine:3.24.4-builder-v0.1.0@sha256:488945ce8e060daac0860544c1fc8e6fe355c8d0c1b0f892b15787c81c208571
 ARG DISTRO=alpine-3.24
 # https://pkgs.alpinelinux.org/package/v3.24/main/x86_64/musl
 ARG MUSL_VERSION=1.2.6-r3
