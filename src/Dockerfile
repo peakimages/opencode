@@ -2,7 +2,7 @@
 # https://github.com/moby/buildkit/releases/tag/dockerfile%2F1.29.0
 
 # Set by scripts/check-upstream.sh
-ARG OPENCODE_VERSION=2.4.4
+ARG OPENCODE_VERSION=2.4.5
 # https://hub.docker.com/r/oven/bun/tags?name=1.4.4-alpine
 ARG BUN_IMAGE=oven/bun:1.4.4-alpine@sha256:4cf82f5686b196504fe119db3fcd9185b191f82ece82c40680e597228ec6070a
 
@@ -39,7 +39,7 @@ ARG SED_VERSION=4.10-r0
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/tar
 ARG TAR_VERSION=1.35-r5
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/xz
-ARG XZ_VERSION=5.8.4-r0
+ARG XZ_VERSION=5.8.5-r0
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/zstd
 ARG ZSTD_VERSION=1.6.0-r1
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/unzip
@@ -95,13 +95,14 @@ RUN bun install --frozen-lockfile
 # objcopy breaks a compiled binary, so the package note of OpenCode goes into the Bun runtime it is compiled with:
 # https://github.com/oven-sh/bun/issues/48405
 # Bun takes the runtime of the amd64 baseline target, for processors without AVX2, from its cache
+# OpenCode finds the rg of the ripgrep package on PATH, so the build skips downloading ripgrep and embedding it in Opencode
 WORKDIR /src/source/packages/cli
 RUN --network=none target=linux-arm64-musl \
     && ROOT_DIR=/usr/local sh /src/sbom.sh peakimages/opencode "PeakImages OpenCode" \
         "generic|opencode|${OPENCODE_VERSION}|MIT|anoma:opencode|/bin/bun" \
     && if [ "${TARGETARCH}" = amd64 ]; then target=linux-x64-baseline-musl \
         && install -D -m 0755 "$(command -v bun)" "$(bun pm cache)/bun-linux-x64-musl-baseline-v$(bun --version)"; fi \
-    && OPENCODE_TARGET="${target}" bun run script/build.ts --skip-install \
+    && OPENCODE_TARGET="${target}" bun run script/build.ts --skip-install --skip-ripgrep \
     && install -m 0755 "dist/cli-${target}/bin/opencode" /src/opencode
 
 FROM ${BASE_IMAGE} AS build
