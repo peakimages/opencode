@@ -39,7 +39,7 @@ ARG SED_VERSION=4.10-r0
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/tar
 ARG TAR_VERSION=1.35-r5
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/xz
-ARG XZ_VERSION=5.8.4-r0
+ARG XZ_VERSION=5.8.5-r0
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/zstd
 ARG ZSTD_VERSION=1.6.0-r1
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/unzip

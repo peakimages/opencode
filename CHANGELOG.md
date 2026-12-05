@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - OpenCode from v2.4.4 to v2.4.5, see its [release notes](https://github.com/anomalyco/opencode/releases/tag/v2.4.5)
+- xz from 5.8.4-r0 to 5.8.5-r0, see its [package](https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/xz)
 
 ## [v2.4.4-v0.2.0] - 2026-12-04
 
