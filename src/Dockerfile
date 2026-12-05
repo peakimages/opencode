@@ -2,7 +2,7 @@
 # https://github.com/moby/buildkit/releases/tag/dockerfile%2F1.29.0
 
 # Set by scripts/check-upstream.sh
-ARG OPENCODE_VERSION=2.4.4
+ARG OPENCODE_VERSION=2.4.5
 # https://hub.docker.com/r/oven/bun/tags?name=1.4.4-alpine
 ARG BUN_IMAGE=oven/bun:1.4.4-alpine@sha256:4cf82f5686b196504fe119db3fcd9185b191f82ece82c40680e597228ec6070a
 
