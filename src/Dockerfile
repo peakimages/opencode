@@ -95,13 +95,14 @@ RUN bun install --frozen-lockfile
 # objcopy breaks a compiled binary, so the package note of OpenCode goes into the Bun runtime it is compiled with:
 # https://github.com/oven-sh/bun/issues/48405
 # Bun takes the runtime of the amd64 baseline target, for processors without AVX2, from its cache
+# OpenCode finds the rg of the ripgrep package on PATH, so the build skips downloading ripgrep and embedding it in Opencode
 WORKDIR /src/source/packages/cli
 RUN --network=none target=linux-arm64-musl \
     && ROOT_DIR=/usr/local sh /src/sbom.sh peakimages/opencode "PeakImages OpenCode" \
         "generic|opencode|${OPENCODE_VERSION}|MIT|anoma:opencode|/bin/bun" \
     && if [ "${TARGETARCH}" = amd64 ]; then target=linux-x64-baseline-musl \
         && install -D -m 0755 "$(command -v bun)" "$(bun pm cache)/bun-linux-x64-musl-baseline-v$(bun --version)"; fi \
-    && OPENCODE_TARGET="${target}" bun run script/build.ts --skip-install \
+    && OPENCODE_TARGET="${target}" bun run script/build.ts --skip-install --skip-ripgrep \
     && install -m 0755 "dist/cli-${target}/bin/opencode" /src/opencode
 
 FROM ${BASE_IMAGE} AS build

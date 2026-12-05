@@ -6,12 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-## [v2.4.5-v0.2.0] - 2026-12-05
+## [v2.4.5-v0.2.1] - 2026-12-05
 
 ### Changed
 
 - OpenCode from v2.4.4 to v2.4.5, see its [release notes](https://github.com/anomalyco/opencode/releases/tag/v2.4.5)
 - xz from 5.8.4-r0 to 5.8.5-r0, see its [package](https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/xz)
+
+### Fixed
+
+- Builds of OpenCode v2.4.5 failing as OpenCode now downloads ripgrep to embed it in its binary, the build skips the download because the image installs ripgrep and OpenCode finds rg on PATH
 
 ## [v2.4.4-v0.2.0] - 2026-12-04
 
