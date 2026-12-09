@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v2.5.1-v0.2.4] - 2026-12-09
+
+### Changed
+
+- OpenCode from v2.4.6 to v2.5.1, see the release notes of [v2.5.0](https://github.com/anomalyco/opencode/releases/tag/v2.5.0) and [v2.5.1](https://github.com/anomalyco/opencode/releases/tag/v2.5.1)
+- mise from 2026.12.5 to 2026.12.6, see its [release notes](https://github.com/jdx/mise/releases/tag/v2026.12.6)
+
 ## [v2.4.6-v0.2.3] - 2026-12-08
 
 ### Changed
