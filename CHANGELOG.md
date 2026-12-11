@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v2.5.1-v0.2.5] - 2026-12-11
+
+### Changed
+
+- gh from 2.106.1 to 2.107.0, see its [release notes](https://github.com/cli/cli/releases/tag/v2.107.0)
+
 ## [v2.5.1-v0.2.4] - 2026-12-09
 
 ### Changed
