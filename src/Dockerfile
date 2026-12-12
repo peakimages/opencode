@@ -7,8 +7,8 @@ ARG OPENCODE_VERSION=2.5.1
 ARG BUN_IMAGE=oven/bun:1.4.4-alpine@sha256:4cf82f5686b196504fe119db3fcd9185b191f82ece82c40680e597228ec6070a
 
 # Dependencies
-# https://hub.docker.com/r/peakimages/alpine/tags?name=3.25.0-builder-v0.2.0
-ARG BASE_IMAGE=peakimages/alpine:3.25.0-builder-v0.2.0@sha256:d73c5bfb7b3bb31304edf2e9bda3a3def7528bc624df2bfa64f245d168ff93d2
+# https://hub.docker.com/r/peakimages/alpine/tags?name=3.25.0-builder-v0.2.1
+ARG BASE_IMAGE=peakimages/alpine:3.25.0-builder-v0.2.1@sha256:9b0576a10e0894a69605a64c018b1b3186e779ae592959b69beae22e730419fc
 ARG DISTRO=alpine-3.25
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/musl
 ARG MUSL_VERSION=1.2.6-r7
@@ -56,10 +56,10 @@ ARG MAKE_VERSION=4.4.1-r4
 ARG GITHUB_CLI_VERSION=2.107.0
 ARG GITHUB_CLI_AMD64_SHA256=3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270
 ARG GITHUB_CLI_ARM64_SHA256=2aa49071b5cc4665ae6f3af7d513f874fa9a648daf0aa4107f0630444ffbca1f
-# https://github.com/jdx/mise/releases/tag/v2026.12.6
-ARG MISE_VERSION=2026.12.6
-ARG MISE_AMD64_SHA256=439de81e1c603643c144cb74b81bf5655b5211086e9480470c236d341bf0f070
-ARG MISE_ARM64_SHA256=c237cae3e6b80e310c89783236d9855df75d07316962613f634e4781cc773658
+# https://github.com/jdx/mise/releases/tag/v2026.12.7
+ARG MISE_VERSION=2026.12.7
+ARG MISE_AMD64_SHA256=9a48b315dcb6661459462c0e484c4f078ae6fb57262881f6b112b60422b05957
+ARG MISE_ARM64_SHA256=19e871b92ed403906b257a2889e71ea2daf729d13a0e49303f179f3e90b2200b
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/binutils
 ARG BINUTILS_VERSION=2.45.1-r1
 
