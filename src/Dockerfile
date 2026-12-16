@@ -7,15 +7,15 @@ ARG OPENCODE_VERSION=2.5.1
 ARG BUN_IMAGE=oven/bun:1.4.4-alpine@sha256:4cf82f5686b196504fe119db3fcd9185b191f82ece82c40680e597228ec6070a
 
 # Dependencies
-# https://hub.docker.com/r/peakimages/alpine/tags?name=3.25.0-builder-v0.2.0
-ARG BASE_IMAGE=peakimages/alpine:3.25.0-builder-v0.2.0@sha256:d73c5bfb7b3bb31304edf2e9bda3a3def7528bc624df2bfa64f245d168ff93d2
+# https://hub.docker.com/r/peakimages/alpine/tags?name=3.25.0-builder-v0.2.2
+ARG BASE_IMAGE=peakimages/alpine:3.25.0-builder-v0.2.2@sha256:905f305220633c0b36075e245df12bb101cd44579e6bc7ed72e8e32a9c2a6515
 ARG DISTRO=alpine-3.25
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/musl
 ARG MUSL_VERSION=1.2.6-r7
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/libstdc++
 ARG GCC_VERSION=15.2.0-r9
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/busybox
-ARG BUSYBOX_VERSION=1.38.0-r9
+ARG BUSYBOX_VERSION=1.38.0-r10
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/bash
 ARG BASH_PACKAGE_VERSION=5.3.9-r2
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/git
@@ -45,7 +45,7 @@ ARG ZSTD_VERSION=1.6.0-r1
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/unzip
 ARG UNZIP_VERSION=6.0-r16
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/curl
-ARG CURL_VERSION=8.23.0-r0
+ARG CURL_VERSION=8.24.0-r0
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/openssh-client-default
 ARG OPENSSH_VERSION=10.6_p2-r0
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/jq
@@ -56,10 +56,10 @@ ARG MAKE_VERSION=4.4.1-r4
 ARG GITHUB_CLI_VERSION=2.107.0
 ARG GITHUB_CLI_AMD64_SHA256=3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270
 ARG GITHUB_CLI_ARM64_SHA256=2aa49071b5cc4665ae6f3af7d513f874fa9a648daf0aa4107f0630444ffbca1f
-# https://github.com/jdx/mise/releases/tag/v2026.12.6
-ARG MISE_VERSION=2026.12.6
-ARG MISE_AMD64_SHA256=439de81e1c603643c144cb74b81bf5655b5211086e9480470c236d341bf0f070
-ARG MISE_ARM64_SHA256=c237cae3e6b80e310c89783236d9855df75d07316962613f634e4781cc773658
+# https://github.com/jdx/mise/releases/tag/v2026.12.10
+ARG MISE_VERSION=2026.12.10
+ARG MISE_AMD64_SHA256=c8e14b5921c56735417a9d9b5e54f18d829f26905a142d3584a7dace80b21b98
+ARG MISE_ARM64_SHA256=082f139671d9595461e7c26f2847b076c55b58823d539265da9aaa85a4e962ad
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/binutils
 ARG BINUTILS_VERSION=2.45.1-r1
 
