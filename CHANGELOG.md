@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v2.5.1-v0.2.6] - 2026-12-17
+
+### Changed
+
+- `peakimages/alpine` image of the `build` stage from 3.25.0-builder-v0.2.0 to 3.25.0-builder-v0.2.2
+- busybox from 1.38.0-r9 to 1.38.0-r10, see its [package](https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/busybox)
+- curl from 8.23.0-r0 to 8.24.0-r0, see its [package](https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/curl)
+- gh from 2.107.0 to 2.108.0, see its [release notes](https://github.com/cli/cli/releases/tag/v2.108.0)
+- mise from 2026.12.6 to 2026.12.10, see its [release notes](https://github.com/jdx/mise/releases/tag/v2026.12.10)
+
 ## [v2.5.1-v0.2.5] - 2026-12-11
 
 ### Changed
