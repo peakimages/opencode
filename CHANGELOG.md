@@ -6,11 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-## [v2.6.1-v0.2.6] - 2026-12-17
+## [v2.5.1-v0.2.6] - 2026-12-17
 
 ### Changed
 
-- OpenCode from v2.5.1 to v2.6.1, see the release notes of [v2.6.0](https://github.com/anomalyco/opencode/releases/tag/v2.6.0) and [v2.6.1](https://github.com/anomalyco/opencode/releases/tag/v2.6.1)
 - `peakimages/alpine` image of the `build` stage from 3.25.0-builder-v0.2.0 to 3.25.1-builder-v0.2.3
 - busybox from 1.38.0-r9 to 1.38.0-r13, see its [package](https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/busybox)
 - curl from 8.23.0-r0 to 8.24.0-r0, see its [package](https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/curl)
