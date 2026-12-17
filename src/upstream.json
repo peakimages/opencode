@@ -1,9 +1,9 @@
 {
 	"opencode": {
 		"latest": {
-			"version": "2.5.1",
+			"version": "2.6.1",
 			"repository": "https://github.com/anomalyco/opencode",
-			"commit": "d98c6c183c72d0f9aa66108721b2a27c04936df2",
+			"commit": "a16cfc2336b4e7a1f9ce2f0f9b218eb35c22a222",
 			"bun": "1.4.4"
 		}
 	}
